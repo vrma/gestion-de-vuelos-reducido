@@ -241,6 +241,28 @@ public class App {
 						    		 Collectors.toSet()))));
 		
 		// Pto 8
+		
+		pasajerosPorGeneroYEdad.entrySet().forEach(entry1 -> {
+			
+			Genero key1 = entry1.getKey();
+			System.out.println("Del Genero: " + key1);
+			
+			Map<Long, List<Pasajero>> value1 = entry1.getValue();
+			
+			value1.entrySet().forEach(entry2 -> {
+				
+				Long key2 = entry2.getKey();
+				System.out.println("Con edad: " + key2);
+				List<Pasajero> pasajeros = entry2.getValue();
+				
+				// Mostrar la lista de pasajeros ordenada segun el orden natural
+				System.out.println("Los pasajeros, ordenados segun el Orden Natural, "
+						+ "del record Pasajero son los siguientes: ");
+				pasajeros.stream().sorted().forEach(System.out::println);
+			});
+		});
+		
+		
 	}
 }
 

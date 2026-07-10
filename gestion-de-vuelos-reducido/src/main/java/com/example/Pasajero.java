@@ -5,10 +5,32 @@ import java.time.LocalDate;
 import lombok.Builder;
 
 @Builder
-public record Pasajero(String nombre, 
+public record Pasajero(
+		String nombre, 
 		String primerApellido, 
 		String segundoApellido, 
 		LocalDate fechaNacimiento,
-		Genero genero) {
+		Genero genero) implements Comparable<Pasajero> {
+	
+	@Override
+	public int compareTo(Pasajero  pasajero){
+		// primero se compara por el primerApellido
+		int cmpPrimerApellido = this.primerApellido.compareTo(pasajero.primerApellido());
+		
+		// segundo se compara por el segundoApellido
+		int cmpSegundoApellido = this.segundoApellido.compareTo(pasajero.segundoApellido());
+		
+		// Si los dos pasajeros que se comparan tuviesen igual el primer apellido, el segundo
+		// apellido tambien, pues entonces tiene determinar el nombre, considerando
+		// que no hay dos pasajeros que tengan el mismo nombre y apellidos.
+		int cmpNombre = this.nombre.compareTo(pasajero.nombre());
+		
+		
+		return cmpPrimerApellido != 0 ? 
+				    cmpPrimerApellido : 
+				    	 cmpSegundoApellido != 0 ? 
+				    		cmpSegundoApellido :
+				    			cmpNombre;
+	}
 
 }
